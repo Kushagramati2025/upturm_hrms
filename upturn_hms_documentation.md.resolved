@@ -1,0 +1,95 @@
+# Upturn Hospital Management System (HMS)
+
+**Upturn HMS** is a comprehensive, web-based hospital management solution designed to streamline the administration, clinical operations, and financial management of a healthcare facility. Built originally using PHP and MySQL, the application has now been completely modernized to a decoupled Django + React stack.
+
+---
+
+## 🌟 System Modernization Journey
+
+Recently, the entire application architecture was significantly modernized and separated into a decoupled frontend and backend.
+
+### 1. The Old Application
+The original Upturn HMS was a monolithic PHP 8 application utilizing a MySQL database (`hms`). It generated UI dynamically via PHP scripts, blending HTML, CSS, and basic JavaScript. While functional, it suffered from tight coupling, making extensive UI/UX enhancements and modular API extensions difficult to implement.
+
+### 2. How We Bootstrapped the New Application
+To modernize the technical foundation and deliver a premium user experience:
+- **New Backend:** Bootstrapped a Django project (`modern_backend`) to provide a robust RESTful API using Django REST Framework. The database was switched to SQLite (for agility and simplicity), with Django ORM taking over the data modeling.
+- **New Frontend:** Generated a new React Single Page Application (SPA) inside `modern_frontend` using Vite. The focus was on building distinct stateful functional components, utilizing React Router for navigation, and standardizing CSS for entirely bespoke, premium aesthetics.
+
+### 3. How We Executed the Migration
+The migration was completed in multiple calculated phases:
+- **Data Migration:** We executed a one-time Python script (`load_legacy_data.py`) to connect directly to the legacy `hms` MySQL database. It systematically queried the old tables (`patientregister`, `addappointment`, etc.) and loaded them into the new Django SQLite database with the new ORM relational mappings. Legacy relationships were perfectly preserved.
+- **API Construction:** Endpoint routers and serializers were meticulously developed for the core modules (Patients, Billing, Pharmacy, Services, and Appointments) to establish a clear decoupled architecture.
+- **UI/UX Reimagination:** We implemented a premium interface with modern features including glassmorphism, dynamic scrolling, hover micro-animations, structured datatables, and bespoke form components. Fully responsive pages were routed smoothly through React.
+
+### 4. Time Taken
+The complete modernization initiative—including backend/API construction, comprehensive data migration, front-end architecture, and bringing a modern, completely responsive premium UI to life—was accomplished rapidly over a timeline of **1 to 2 days**.
+
+---
+
+## 🚀 Current Technology Stack
+
+- **Backend:** Python 3, Django, Django REST Framework
+- **Frontend:** React (Vite.js), JavaScript, HTML, Vanilla CSS
+- **Database:** SQLite (Backend), originally MySQL (Legacy)
+
+---
+
+## 🛠️ Key Features and Modules
+
+Based on the application's overall structure, the HMS is divided into multiple intuitive modules accessible from the dashboard:
+
+### 1. 🧑‍⚕️ Patient Management
+- **Registration:** Register new patients capturing demographic details, blood group, gender, and contact information.
+- **Patient Information:** Maintain and update comprehensive patient records including medical history.
+- **Medical History:** Log patient conditions, diagnoses, and ongoing health details.
+
+### 2. 📅 Appointment Scheduling
+- **Booking:** Book appointments for patients with specific doctors.
+- **Time Slots:** Manage appointment start and end times to prevent overlaps.
+- **Notifications:** Built-in fields indicating SMS notification possibilities.
+
+### 3. 💊 Pharmacy / Medicine Inventory
+- **Medicine Categorization:** Group different types of medicine (e.g., Tablets, Capsules, Vitamins).
+- **Inventory Management:** Add new medicines, define prices, quantities, generic names, and track expiration dates.
+- **Prescription System:** Create and associate patient prescriptions indicating history, prescribed medication, and special notes.
+
+### 4. 💵 Billing & Finance 
+- **Invoices & Payments:** Generate invoices for hospital services. Calculate subtotals, apply discounts, and compute gross totals.
+- **Deposits:** Log patient deposits toward treatments or hospital stays.
+- **Services Logging:** Maintain a roster of Main Services (e.g., ECG, Ambulance, Oxygen) and Sub-Services with associated fees.
+
+### 5. 📁 Document Management
+- **File Uploads:** Upload and associate patient-related files, lab results, and documents securely within the system.
+
+### 6. ⚙️ Administration & Security
+- **Authentication:** Secure login gateway for hospital administrators and staff members.
+- **Staff Profiles:** Maintain user profiles with role-based access. Includes functionalities for changing passwords and managing profile information.
+
+
+---
+
+## 🏁 How to Run the Modern Application
+
+If you need to set up or run the modern application from scratch:
+
+**1. Launch the Backend**
+Navigate to the root directory `modern_backend` and run the development server:
+```bash
+cd modern_backend
+python manage.py runserver
+```
+
+**2. Launch the Frontend**
+Navigate to the root directory `modern_frontend`, install dependencies if not completely done (e.g. `npm install`), and launch development server:
+```bash
+cd modern_frontend
+npm run dev
+```
+
+**3. Access the System**
+Open a web browser and navigate to the Local link running via Vite.
+
+---
+
+*This document was generated based on the source code and database structure of the repository. It gives a functional and technical overview to enable straightforward onboardings for developers and administrators.*

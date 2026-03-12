@@ -1,0 +1,8 @@
+node_modules/
+modern_frontend/node_modules/
+modern_backend/venv/
+modern_backend/__pycache__/
+modern_backend/db.sqlite3
+*.pyc
+.env
+.DS_Store
